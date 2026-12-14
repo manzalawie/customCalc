@@ -28,8 +28,8 @@ const CONFIG = {
       { key: "dev10", rate: 10, label: "نسبة 10%", defaultOn: false },
     ],
 
-    // Postal storage fee (الأرضية) = (duty + VAT) × 1% + 20
-    postal: { percent: 1, base: 20 },
+    // Postal storage fee (الأرضية) = (duty + VAT) × 1% + 50
+    postal: { percent: 1, base: 50 },
   },
 
   /* ---------- Cigarettes / cigars ---------- */

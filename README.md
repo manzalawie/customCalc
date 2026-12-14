@@ -33,7 +33,7 @@ js/rates-page.js    currView.html & home-page ticker
 3. VAT 14% = (customs value + duty) × 14%
 4. 5% / 8% / 10% = (customs value + duty + VAT) × rate
 5. Customs fees = duty + 1.10
-6. Postal (الأرضية) = (duty + VAT) × 1% + 20
+6. Postal (الأرضية) = (duty + VAT) × 1% + 50
 7. Total = customs fees + VAT + 5% + 8% + 10% + postal
 
 ## Exchange rates
