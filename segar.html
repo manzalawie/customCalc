@@ -1,267 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link href="images/favicon.ico" rel="icon" />
-    <link rel="stylesheet" href="style/bootstrap.min.css" />
-    <link rel="stylesheet" href="font-awesome/css/all.min.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تضريبة السجائر | حاسبة التضريبة البريدية</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="font-awesome/css/all.min.css" />
     <link rel="stylesheet" href="style/style.css" />
-    <title>Custom Calc</title>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/calc.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/tobacco-page.js" defer></script>
   </head>
-  <body>
-    <header>
-      <div class="container">
-        <nav
-          class="navbar navbar-expand-lg bg-body-tertiary"
-          data-bs-theme="dark"
-        >
-          <div class="container-fluid">
-            <a class="navbar-brand" href="#"></a>
-            <button
-              class="navbar-toggler"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#navbarSupportedContent"
-              aria-controls="navbarSupportedContent"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
-            >
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-              <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-end">
-                <!-- <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#"
-                  >Home</a
-                >
-              </li> -->
-                <li class="nav-item">
-                  <a class="nav-link" href="currView.html">أسعار العملات</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link active" href="segar.html"
-                    >تضريبة السجائر</a
-                  >
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="foreignCur.html">
-                    التضريبة بالعملات الأجنبية
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="egpCurrency.html"
-                    >التضريبة بالعملة المصرية</a
-                  >
-                </li>
-                <li class="nav-item ms-5">
-                  <a class="nav-link" href="index.html">الرئيــــسية</a>
-                </li>
-                <!-- <li class="nav-item dropdown">
-                <a
-                  class="nav-link dropdown-toggle"
-                  href="#"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  Dropdown
-                </a>
-                <ul class="dropdown-menu">
-                  <li><a class="dropdown-item" href="#">Action</a></li>
-                  <li>
-                    <a class="dropdown-item" href="#">Another action</a>
-                  </li>
-                  <li><hr class="dropdown-divider" /></li>
-                  <li>
-                    <a class="dropdown-item" href="#">Something else here</a>
-                  </li>
-                </ul>
-              </li> -->
-              </ul>
+
+  <body data-page="tobacco">
+    <main id="tobacco">
+      <section class="page-head">
+        <div class="container">
+          <h1><i class="fa-solid fa-smoking"></i> تضريبة السجائر</h1>
+          <p>سجائر وسيجار — القيمة بالجنيه المصري.</p>
+        </div>
+      </section>
+
+      <div class="container page-body">
+        <div class="calc-layout">
+          <section class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-list-check"></i> نوع المشمول</h2>
+            <div class="segmented">
+              <button type="button" data-type="cigarettes">سجائر</button>
+              <button type="button" data-type="cigars">سيجار</button>
+              <button type="button" data-type="tobacco">تبغ</button>
             </div>
-          </div>
-        </nav>
-      </div>
-    </header>
-    <section id="tadriba">
-      <div class="container" style="margin-top: 50px; text-align: center">
-        <div class="row justify-content-center">
-          <div class="col-md-8">
-            <div class="card">
-              <div class="card-header">تضريب العملة</div>
-              <div
-                class="card-body"
-                style="
-                  text-align: right;
-                  direction: rtl;
-                  color: #000;
-                  font-weight: bold;
-                  font-size: 20px;
-                "
-              >
-                <div class="form-group text-center">
-                  <label class="col-md-3 col-form-label" for="segars">
-                    نوع المشمول
-                  </label>
-                  <select
-                    class="form-select text-center"
-                    name="type"
-                    id="segars"
-                    onchange="selectChange()"
-                  >
-                    <option value="0">سجائر</option>
-                    <option value="1">سيجار</option>
-                    <option value="2">تبغ</option>
-                  </select>
-                </div>
-                <hr />
-                <hr />
-                <div class="form-group" id="valueDiv">
-                  <label class="col-md-3 form-label" for="value">القيمة</label>
-                  <input
-                    class="form-control"
-                    type="number"
-                    id="value"
-                    value="0"
-                  />
-                </div>
 
-                <div class="form-group" id="numDiv">
-                  <label class="col-md-3 col-form-label" for="num">العدد</label>
-                  <input
-                    class="form-control"
-                    type="number"
-                    id="num"
-                    value="0"
-                  />
-                </div>
-
-                <div class="form-group" id="weightDiv">
-                  <label class="col-md-3 col-form-label" for="weight"
-                    >الوزن</label
-                  >
-                  <input
-                    class="form-control"
-                    type="number"
-                    id="weight"
-                    value="0"
-                  />
-                </div>
-
-                <button
-                  onclick="resultseg()"
-                  class="btn pe-5 ps-5 btn-outline-success mt-4"
-                  id="resultBtn"
-                >
-                  Result
-                </button>
+            <div class="stack">
+              <div class="field">
+                <label for="value">القيمة <span class="unit">ج.م</span></label>
+                <input type="number" id="value" inputmode="decimal" min="0" step="any" placeholder="0.00" />
               </div>
+              <div class="field">
+                <label for="count">العدد <span class="unit">سيجارة</span></label>
+                <input type="number" id="count" inputmode="numeric" min="0" step="1" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="weight">الوزن <span class="unit">جرام</span></label>
+                <input type="number" id="weight" inputmode="decimal" min="0" step="any" placeholder="0" />
+              </div>
+              <p class="notice" id="tobaccoNotice" hidden>
+                <i class="fa-solid fa-circle-info"></i> لا توجد معادلة حساب للتبغ حالياً.
+              </p>
             </div>
-          </div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="reset">
+                <i class="fa-solid fa-rotate-left"></i> مسح
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> طباعة
+              </button>
+            </div>
+          </section>
+
+          <aside class="panel results" id="results"></aside>
         </div>
       </div>
-    </section>
-    <section id="resultSection">
-      <div class="container" style="margin-top: 50px; text-align: center">
-        <div class="row justify-content-center">
-          <div class="col-md-8">
-            <div class="card">
-              <div class="card-header">النتيجة</div>
-              <div
-                class="card-body"
-                style="
-                  text-align: center;
-                  direction: rtl;
-                  font-weight: bold;
-                  font-size: 18px;
-                "
-              >
-                <div class="table-responsive result-table">
-                  <table class="main-table table table-bordered">
-                    <tr>
-                      <td>قيمة جمركية</td>
-                      <td>نسبة تحصيل الجمرك</td>
-                      <td>نسبة 14%</td>
-                    </tr>
-                    <tr>
-                      <td id="customValue"></td>
-                      <td id="customFees"></td>
-                      <td id="fees14Result"></td>
-                    </tr>
-                  </table>
-                </div>
-                <div class="table-responsive result-table">
-                  <table class="main-table table table-bordered">
-                    <tr>
-                      <td>الأرضية</td>
-                    </tr>
-                    <tr>
-                      <td id="postalResult"></td>
-                    </tr>
-                  </table>
-                </div>
-                <div class="table-responsive result-table">
-                  <table class="main-table table table-bordered">
-                    <tr>
-                      <td>المبلغ الكلي المطلوب تحصيله بدون رسوم العرض</td>
-                    </tr>
-                    <tr>
-                      <td id="totalResult"></td>
-                    </tr>
-                  </table>
-                </div>
-                <hr />
-                شكل الكشف على السيستم
-                <br />
-                ................
-                <div class="table-responsive result-table mt-3" dir="ltr">
-                  <table class="main-table table table-bordered">
-                    <tr style="direction: ltr">
-                      <td>Declared Value</td>
-                      <td>Customs Fees</td>
-                      <td>Tax Amount</td>
-                      <td>Postal Fees</td>
-                      <td>Fees 8%</td>
-                      <td>Dev. Fee</td>
-                    </tr>
-                    <tr>
-                      <td id="declaredValue"></td>
-                      <td id="customsFeesTable"></td>
-                      <td id="taxAmount"></td>
-                      <td id="postalAmount"></td>
-                      <td id="fees8Table"></td>
-                      <td id="devFee"></td>
-                    </tr>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <footer class="mt-5">
-      <div class="container copyright text-center text-white fw-bold fs-5">
-        <p>
-          { وَمَا أَسْأَلكُمْ عَلَيْهِ مِنْ أَجْر إِنْ أَجْرِي إِلَّا عَلَى رَبّ
-          الْعَالَمِينَ }
-        </p>
-        <hr />
-        <p>
-          &copy; <a href="index.html">Hs Code & Contents</a>, All Right
-          Reserved.
-        </p>
-        <p>
-          Designed By
-          <a href="https://wa.me/201120858625"
-            ><i class="fa-brands fa-whatsapp"></i> Manzalawie</a
-          >
-        </p>
-      </div>
-    </footer>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/index.js"></script>
-    <script src="js/segar.js"></script>
+    </main>
   </body>
 </html>
